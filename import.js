@@ -88,7 +88,7 @@ $('file').onchange = async e => {
       ? `Found ${pending.length} transactions (${fresh.length} new): money in ${money(total(pending, 'Income'))}, money out ${money(total(pending, 'Expense'))}. Compare these totals with your statement before adding.`
       : 'No transactions found. The file needs a table with Date and Debit, Credit or Amount headings. Scanned pictures cannot be read.';
     pending = fresh; $('add').hidden = !fresh.length;
-  } catch { $('found').textContent = 'Could not open that file. Check the password and file type, then try again.'; }
+  } catch (err) { $('found').textContent = 'Could not open that file. Reason: ' + err.message; }
   e.target.value = '';
 };
 $('add').onclick = () => {

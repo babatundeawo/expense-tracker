@@ -12,7 +12,7 @@ jobs:
       - run: |
           mkdir -p site/vendor
           cp index.html style.css print.css app.js import.js ui.js sw.js icon.svg manifest.webmanifest site/
-          cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs node_modules/xlsx/xlsx.mjs site/vendor/
+          cp node_modules/pdfjs-dist/legacy/build/pdf.min.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs node_modules/xlsx/xlsx.mjs site/vendor/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
