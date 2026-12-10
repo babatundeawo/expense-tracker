@@ -1,3 +1,4 @@
-:root{color-scheme:light}
-.noprint,form,.filters,li button,#more,#msg{display:none}
-.hero{background:none;color:#000}
+:root{color-scheme:light!important}
+header,nav,.toolbar,dialog,#msg,.noprint{display:none!important}
+body{padding:0}
+.hero{background:none;color:#000;color-scheme:light}.hero p{color:#000}

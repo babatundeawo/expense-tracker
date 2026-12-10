@@ -5,29 +5,33 @@
 <title>Expense Tracker</title><meta name="description" content="Track income and spending, privately, on your device.">
 <meta name="theme-color" content="#1f2a6b">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
-</head><body><main>
-<header><h1>Expense Tracker</h1><label>Currency <select id="cur"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></label></header>
-<section class="wide noprint"><h2>Import a bank statement</h2><p>PDF, Excel or CSV. The file is read on your device and is not uploaded.</p>
-<input id="file" type="file" accept=".pdf,.xlsx,.xls,.csv" aria-label="Bank statement file"><p id="found" role="status"></p><button id="add" type="button" hidden>Add to tracker</button></section>
-<section class="hero"><label>Month <input type="month" id="month"></label>
-<p>Balance for the month</p><strong id="bal"></strong>
-<progress id="used" max="100" value="0" aria-label="Share of income spent"></progress><p id="pct"></p>
-<div class="two"><p>Income <b id="inc"></b></p><p>Expenses <b id="exp"></b></p></div><p id="all"></p></section>
-<form id="form"><h2 id="formTitle">Add transaction</h2>
-<select name="type" aria-label="Type"><option>Expense</option><option>Income</option></select>
-<input name="title" placeholder="Title" aria-label="Title" required maxlength="60">
-<input name="amount" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" placeholder="Amount" aria-label="Amount" required>
-<select name="category" aria-label="Category"></select>
-<input name="date" type="date" aria-label="Date" required>
-<button>Save</button><button type="reset">Clear</button></form>
-<section id="report" class="wide"><h2>Monthly report</h2><div id="summary"></div><button id="print" type="button" class="noprint">Print or save as PDF</button></section>
-<section><h2>Spending by category</h2><div id="cats"></div></section>
-<section><h2>Last six months</h2><p>Blue is income, red is expenses.</p><div id="trend"></div></section>
-<section class="wide"><h2>Transactions this month</h2>
+</head><body data-view="overview">
+<header><h1><img src="icon.svg" alt="" width="32" height="32">Expense Tracker</h1>
+<nav aria-label="Sections"><button type="button" data-go="overview">Overview</button><button type="button" data-go="activity">Transactions</button><button type="button" data-go="import">Import</button></nav>
+<button type="button" id="theme">Theme</button></header>
+<main>
+<div class="toolbar"><input type="month" id="month" aria-label="Month"><select id="cur" aria-label="Currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select><button type="button" id="new" class="primary">Add transaction</button></div>
+<section class="hero wide" data-page="overview"><div><p>Balance for the month</p><strong id="bal"></strong><p id="all"></p></div>
+<div class="stat"><p>Income</p><b id="inc"></b></div><div class="stat"><p>Expenses</p><b id="exp"></b></div>
+<div class="spent"><progress id="used" max="100" value="0" aria-label="Share of income spent"></progress><p id="pct"></p></div></section>
+<section data-page="overview"><h2>Spending by category</h2><div id="cats"></div></section>
+<section data-page="overview"><h2>Last six months</h2><p class="muted">Blue is income, red is expenses.</p><div id="trend"></div></section>
+<section id="report" class="wide" data-page="overview"><h2>Monthly report</h2><div id="summary"></div><button id="print" type="button" class="noprint">Print or save as PDF</button></section>
+<section class="wide" data-page="activity"><h2>Transactions</h2>
 <div class="filters"><input id="q" type="search" placeholder="Search title or category" aria-label="Search">
 <select id="ft" aria-label="Filter by type"><option value="">All types</option><option>Income</option><option>Expense</option></select>
-<input id="min" type="number" placeholder="Minimum amount" aria-label="Minimum amount">
+<input id="min" type="number" inputmode="decimal" placeholder="Minimum amount" aria-label="Minimum amount">
 <button id="csv" type="button">Export CSV</button></div>
 <ul id="list"></ul><button id="more" type="button">Show more</button></section>
-<p class="wide" id="msg" role="status">Your data stays in this browser. Export a copy now and then.</p>
-</main><script src="app.js"></script><script src="import.js"></script></body></html>
+<section class="wide noprint" data-page="import"><h2>Import a bank statement</h2><p class="muted">PDF, Excel or CSV. The file is read on your device and is not uploaded.</p>
+<label class="drop">Choose a file or drop it here<input id="file" type="file" accept=".pdf,.xlsx,.xls,.csv"></label><p id="found" role="status"></p><button id="add" type="button" class="primary" hidden>Add to tracker</button></section>
+</main>
+<dialog id="sheet" aria-labelledby="formTitle"><form id="form"><h2 id="formTitle">Add transaction</h2>
+<label>Type<select name="type"><option>Expense</option><option>Income</option></select></label>
+<label>Title<input name="title" required maxlength="60"></label>
+<label>Amount<input name="amount" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required></label>
+<label>Category<select name="category"></select></label>
+<label>Date<input name="date" type="date" required></label>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button type="reset">Clear</button><button class="primary">Save</button></div></form></dialog>
+<p id="msg" role="status"></p>
+<script src="app.js"></script><script src="import.js"></script><script src="ui.js"></script></body></html>
