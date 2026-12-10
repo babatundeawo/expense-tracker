@@ -1,4 +1,4 @@
-const C = 'expense-v1', FILES = ['./','index.html','style.css','app.js','icon.svg','manifest.webmanifest'];
+const C = 'expense-v2', FILES = ['./','index.html','style.css','app.js','import.js','print.css','vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs','vendor/xlsx.mjs','icon.svg','manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

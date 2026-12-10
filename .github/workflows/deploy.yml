@@ -8,7 +8,11 @@ jobs:
     environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && cp index.html style.css app.js sw.js icon.svg manifest.webmanifest site/
+      - run: npm install --ignore-scripts --no-save pdfjs-dist@4.10.38 https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
+      - run: |
+          mkdir -p site/vendor
+          cp index.html style.css print.css app.js import.js sw.js icon.svg manifest.webmanifest site/
+          cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs node_modules/xlsx/xlsx.mjs site/vendor/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}

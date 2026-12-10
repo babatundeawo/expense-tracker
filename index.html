@@ -4,9 +4,11 @@
 <meta name="referrer" content="no-referrer">
 <title>Expense Tracker</title><meta name="description" content="Track income and spending, privately, on your device.">
 <meta name="theme-color" content="#1f2a6b">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
 </head><body><main>
 <header><h1>Expense Tracker</h1><label>Currency <select id="cur"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></label></header>
+<section class="wide noprint"><h2>Import a bank statement</h2><p>PDF, Excel or CSV. The file is read on your device and is not uploaded.</p>
+<input id="file" type="file" accept=".pdf,.xlsx,.xls,.csv" aria-label="Bank statement file"><p id="found" role="status"></p><button id="add" type="button" hidden>Add to tracker</button></section>
 <section class="hero"><label>Month <input type="month" id="month"></label>
 <p>Balance for the month</p><strong id="bal"></strong>
 <progress id="used" max="100" value="0" aria-label="Share of income spent"></progress><p id="pct"></p>
@@ -18,6 +20,7 @@
 <select name="category" aria-label="Category"></select>
 <input name="date" type="date" aria-label="Date" required>
 <button>Save</button><button type="reset">Clear</button></form>
+<section id="report" class="wide"><h2>Monthly report</h2><div id="summary"></div><button id="print" type="button" class="noprint">Print or save as PDF</button></section>
 <section><h2>Spending by category</h2><div id="cats"></div></section>
 <section><h2>Last six months</h2><p>Blue is income, red is expenses.</p><div id="trend"></div></section>
 <section class="wide"><h2>Transactions this month</h2>
@@ -27,4 +30,4 @@
 <button id="csv" type="button">Export CSV</button></div>
 <ul id="list"></ul><button id="more" type="button">Show more</button></section>
 <p class="wide" id="msg" role="status">Your data stays in this browser. Export a copy now and then.</p>
-</main><script src="app.js"></script></body></html>
+</main><script src="app.js"></script><script src="import.js"></script></body></html>
